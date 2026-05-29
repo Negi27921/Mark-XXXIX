@@ -1,0 +1,30 @@
+# ── Server ────────────────────────────────────────────────────────────────────
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+websockets==13.1
+python-dotenv==1.0.1
+pydantic-settings==2.6.1
+
+# ── STT — faster-whisper (open source Whisper, no API key) ────────────────────
+faster-whisper==1.1.0
+# faster-whisper pulls ctranslate2, numpy, huggingface_hub automatically
+
+# ── TTS — edge-tts (Microsoft Neural TTS, free, no API key) ──────────────────
+edge-tts==6.1.19
+
+# ── VAD — Silero (open source, 1.7M params, runs on CPU) ─────────────────────
+torch==2.5.1               # CPU-only; use torch==2.5.1+cu118 for GPU
+torchaudio==2.5.1
+numpy==1.26.4
+
+# ── LangGraph + Gemini ────────────────────────────────────────────────────────
+langgraph==0.2.55
+langchain-core==0.3.25
+langchain-google-genai==2.0.7
+langchain-groq==0.2.1      # fallback LLM
+
+# ── HTTP (tools call One Piece API) ──────────────────────────────────────────
+httpx==0.28.0
+
+# ── Utils ─────────────────────────────────────────────────────────────────────
+loguru==0.7.3
