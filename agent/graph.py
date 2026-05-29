@@ -14,7 +14,7 @@ from langgraph.prebuilt import ToolNode
 
 from agent.prompts import SYSTEM_PROMPT
 from agent.tools import ALL_TOOLS
-from config import get_settings
+from settings import get_settings
 
 log = logging.getLogger(__name__)
 

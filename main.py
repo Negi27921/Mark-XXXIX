@@ -31,7 +31,7 @@ from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 
 from agent.graph import ask_jarvis
-from config import get_settings
+from settings import get_settings
 from voice.stt import transcribe_pcm_async
 from voice.tts import synthesize_chunked, split_for_tts
 from voice.vad import VADBuffer

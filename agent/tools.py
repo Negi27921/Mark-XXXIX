@@ -8,7 +8,7 @@ from typing import Any
 import httpx
 from langchain_core.tools import tool
 
-from config import get_settings
+from settings import get_settings
 
 log = logging.getLogger(__name__)
 _settings = get_settings()
