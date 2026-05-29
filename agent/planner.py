@@ -21,6 +21,7 @@ ABSOLUTE RULES:
 - NEVER use generated_code or write Python scripts. It does not exist.
 - NEVER reference previous step results in parameters. Every step is independent.
 - Use web_search for ANY information retrieval, research, or current data.
+- Use one_piece for ALL Indian stock market queries: portfolio P&L, stock picks, Nifty/Sensex, screener results, paper trades, risk metrics, FII/DII data.
 - Use file_controller to save content to disk.
 - Max 5 steps. Use the minimum steps needed.
 
@@ -110,6 +111,11 @@ code_helper
 dev_agent
   description: string (required)
   language: string (optional)
+
+one_piece
+  action: "market_status" | "indices" | "movers" | "sectors" | "global_indices" | "fii_dii" | "advances_declines" | "highs_52w" | "quote" | "fundamentals" | "snapshot" | "screener" | "strategy_signals" | "strategy_performance" | "strategy_allocation" | "portfolio_summary" | "paper_positions" | "paper_trades" | "strategy_pnl" | "sector_exposure" | "risk_metrics" | "risk_limits" | "drawdown_history" (required)
+  symbol: string (optional) — NSE ticker, e.g. "RELIANCE", "TCS" (for quote/fundamentals/snapshot)
+  strategy: string (optional) — e.g. "vcp", "multibagger", "rocket_base" (for screener)
 EXAMPLES:
 
 Goal: "research mechanical engineering and save it to a notepad file"
@@ -129,6 +135,37 @@ Steps:
 
 file_controller | action: list, path: desktop
 file_controller | action: largest, path: desktop, count: 5
+
+Goal: "What is my paper trading portfolio performance?"
+Steps:
+
+one_piece | action: portfolio_summary
+one_piece | action: strategy_pnl
+
+Goal: "Show me today's top stock picks"
+Steps:
+
+one_piece | action: strategy_signals
+
+Goal: "What is the price of Reliance"
+Steps:
+
+one_piece | action: quote, symbol: RELIANCE
+
+Goal: "How is Nifty doing today"
+Steps:
+
+one_piece | action: indices
+
+Goal: "Show me VCP screener results"
+Steps:
+
+one_piece | action: screener, strategy: vcp
+
+Goal: "What are the top market movers today"
+Steps:
+
+one_piece | action: movers
 
 Goal: "Install PUBG from Steam"
 Steps:

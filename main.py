@@ -52,6 +52,31 @@ def _get_api_key() -> str:
     with open(API_CONFIG_PATH, "r", encoding="utf-8") as f:
         return json.load(f)["gemini_api_key"]
 
+_GEMINI_VOICES = [
+    "Aoede","Charon","Fenrir","Kore","Puck","Zephyr",
+    "Orbit","Schedar","Leda","Perseus","Sulafat","Sadachbia",
+    "Ikaika","Rasalgethi","Zubenelgenubi","Alnilam","Algieba",
+    "Achernar","Algenib","Alsephina","Despina","Enceladus",
+    "Gacrux","Ida","Io","Laomedeia","Oberon",
+]
+
+def _get_voice_name() -> str:
+    try:
+        with open(API_CONFIG_PATH, "r", encoding="utf-8") as f:
+            return json.load(f).get("voice_name", "Charon")
+    except Exception:
+        return "Charon"
+
+def _set_voice_name(name: str):
+    try:
+        with open(API_CONFIG_PATH, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        data["voice_name"] = name
+        with open(API_CONFIG_PATH, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=4)
+    except Exception:
+        pass
+
 
 def _load_system_prompt() -> str:
     try:
@@ -558,7 +583,7 @@ class JarvisLive:
             speech_config=types.SpeechConfig(
                 voice_config=types.VoiceConfig(
                     prebuilt_voice_config=types.PrebuiltVoiceConfig(
-                        voice_name="Charon"
+                        voice_name=_get_voice_name()
                     )
                 )
             ),
@@ -868,6 +893,16 @@ def main():
 
     def runner():
         ui.wait_for_api_key()
+
+        # Start wake word listener
+        def _on_wake(event: str):
+            if ui.muted:
+                ui.muted = False
+                ui.write_log("SYS: Wake word detected — microphone activated.")
+
+        from actions.wake_word import start_wake_word_listener
+        start_wake_word_listener(_on_wake, lambda: ui.muted)
+
         jarvis = JarvisLive(ui)
         try:
             asyncio.run(jarvis.run())
